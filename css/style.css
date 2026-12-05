@@ -186,11 +186,9 @@ main {
    ========================================================================== */
 
 .pictures {
-  display: -ms-grid;
   display: grid;
   grid-gap: 10px;
 
-  -ms-grid-columns: (1fr)[7];
       grid-template-columns: repeat(7, 1fr);
 }
 
@@ -273,12 +271,8 @@ main {
    ========================================================================== */
 
 .img-upload {
-  -ms-grid-column: 3;
-  -ms-grid-column-span: 3;
   grid-column: 3 / span 3;
 
-  -ms-grid-row: 1;
-  -ms-grid-row-span: 3;
   grid-row: 1 / span 3;
 }
 
@@ -1338,17 +1332,12 @@ main {
   }
 
   .pictures {
-    -ms-grid-columns: (1fr)[5];
     grid-template-columns: repeat(5, 1fr);
   }
 
   .img-upload {
-    -ms-grid-column: 2;
-    -ms-grid-column-span: 3;
     grid-column: 2 / span 3;
 
-    -ms-grid-row: 1;
-    -ms-grid-row-span: 3;
     grid-row: 1 / span 3;
   }
 }
@@ -1359,17 +1348,12 @@ main {
   }
 
   .pictures {
-    -ms-grid-columns: (1fr)[3];
     grid-template-columns: repeat(3, 1fr);
   }
 
   .img-upload {
-    -ms-grid-column: 1;
-    -ms-grid-column-span: 3;
     grid-column: 1 / span 3;
 
-    -ms-grid-row: 1;
-    -ms-grid-row-span: 3;
     grid-row: 1 / span 3;
   }
 }
@@ -1394,4 +1378,16 @@ main {
 
 .hidden {
   display: none;
+}
+
+
+/* Сообщение об ошибке загрузки фотографий с сервера. */
+.data-error {
+  width: 100%;
+  margin: 30px auto;
+  padding: 20px;
+  color: #ffffff;
+  background: #d22856;
+  text-align: center;
+  font-size: 18px;
 }
