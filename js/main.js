@@ -23,4 +23,3 @@ getData()
 
     document.body.append(errorMessage);
   });
-  
