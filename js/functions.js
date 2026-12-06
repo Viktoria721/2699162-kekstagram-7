@@ -56,3 +56,4 @@ const isMeetingWithinWorkingHours = (
     meetingEndTime <= endTime;
 };
 window.isMeetingWithinWorkingHours = isMeetingWithinWorkingHours;
+
