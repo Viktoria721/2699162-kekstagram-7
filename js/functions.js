@@ -33,7 +33,6 @@ const extractNumber = (string) => {
 window.checkStringLength = checkStringLength;
 window.isPalindrome = isPalindrome;
 window.extractNumber = extractNumber;
-module5-task2
 
 const getTimeInMinutes = (time) => {
   const [hours, minutes] = time.split(':').map(Number);
@@ -57,4 +56,3 @@ const isMeetingWithinWorkingHours = (
     meetingEndTime <= endTime;
 };
 window.isMeetingWithinWorkingHours = isMeetingWithinWorkingHours;
-master
