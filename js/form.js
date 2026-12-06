@@ -1,9 +1,12 @@
+import { sendData } from './api.js';
+
 const uploadForm = document.querySelector('.img-upload__form');
 const fileInput = document.querySelector('.img-upload__input');
 const uploadOverlay = document.querySelector('.img-upload__overlay');
 const uploadCancel = document.querySelector('.img-upload__cancel');
 const hashtagsInput = uploadForm.querySelector('.text__hashtags');
 const descriptionInput = uploadForm.querySelector('.text__description');
+const submitButton = uploadForm.querySelector('.img-upload__submit');
 
 const MAX_HASHTAGS_COUNT = 5;
 const MAX_COMMENT_LENGTH = 140;
@@ -37,6 +40,37 @@ const isHashtagsValid = (value) => {
 
 const isCommentValid = (value) =>
   value.length <= MAX_COMMENT_LENGTH;
+
+// Показ сообщения об успехе или ошибке
+const showMessage = (templateId) => {
+  const template = document.querySelector(`#${templateId}`);
+  const messageElement = template.content.firstElementChild.cloneNode(true);
+  const messageButton = messageElement.querySelector('button');
+
+  const closeMessage = () => {
+    messageElement.remove();
+    document.removeEventListener('keydown', onMessageKeydown);
+  };
+
+  function onMessageKeydown(evt) {
+    if (evt.key === 'Escape') {
+      evt.preventDefault();
+      evt.stopPropagation();
+      closeMessage();
+    }
+  }
+
+  messageButton.addEventListener('click', closeMessage);
+
+  messageElement.addEventListener('click', (evt) => {
+    if (evt.target === messageElement) {
+      closeMessage();
+    }
+  });
+
+  document.addEventListener('keydown', onMessageKeydown);
+  document.body.append(messageElement);
+};
 
 const initForm = () => {
   const pristine = new Pristine(uploadForm, {
@@ -74,6 +108,10 @@ const initForm = () => {
 
   function onDocumentKeydown(evt) {
     if (evt.key === 'Escape') {
+      if (document.querySelector('.error, .success')) {
+        return;
+      }
+
       closeUploadForm();
     }
   }
@@ -102,9 +140,25 @@ const initForm = () => {
   });
 
   uploadForm.addEventListener('submit', (evt) => {
+    evt.preventDefault();
+
     if (!pristine.validate()) {
-      evt.preventDefault();
+      return;
     }
+
+    submitButton.disabled = true;
+
+    sendData(new FormData(uploadForm))
+      .then(() => {
+        closeUploadForm();
+        showMessage('success');
+      })
+      .catch(() => {
+        showMessage('error');
+      })
+      .finally(() => {
+        submitButton.disabled = false;
+      });
   });
 };
 
