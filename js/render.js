@@ -1,10 +1,14 @@
+import { showBigPicture } from './big-picture.js';
+
 const picturesContainer = document.querySelector('.pictures');
 const pictureTemplate = document.querySelector('#picture');
 
 const renderPictures = (photos) => {
   const picturesFragment = document.createDocumentFragment();
 
-  photos.forEach(({ url, description, likes, comments }) => {
+  photos.forEach((photo) => {
+    const { url, description, likes, comments } = photo;
+
     const pictureElement = pictureTemplate.content
       .querySelector('.picture')
       .cloneNode(true);
@@ -17,6 +21,10 @@ const renderPictures = (photos) => {
     pictureImage.alt = description;
     pictureLikes.textContent = likes;
     pictureComments.textContent = comments.length;
+
+    pictureElement.addEventListener('click', () => {
+      showBigPicture(photo);
+    });
 
     picturesFragment.append(pictureElement);
   });
