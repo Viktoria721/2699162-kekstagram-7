@@ -15,11 +15,11 @@ const isPalindrome = (string) => {
 
 // Функция для извлечения цифр из строки
 const extractNumber = (string) => {
-  const stringValue = string.toString();
+  const stringValue = String(string);
   let result = '';
 
   for (let i = 0; i < stringValue.length; i++) {
-    const currentNumber = parseInt(stringValue[i], 10);
+    const currentNumber = Number.parseInt(stringValue[i], 10);
 
     if (!Number.isNaN(currentNumber)) {
       result += currentNumber;
@@ -34,12 +34,14 @@ window.checkStringLength = checkStringLength;
 window.isPalindrome = isPalindrome;
 window.extractNumber = extractNumber;
 
+// Перевод времени в минуты
 const getTimeInMinutes = (time) => {
   const [hours, minutes] = time.split(':').map(Number);
 
   return hours * 60 + minutes;
 };
 
+// Проверка, помещается ли встреча в рабочее время
 const isMeetingWithinWorkingHours = (
   workingDayStart,
   workingDayEnd,
@@ -49,10 +51,9 @@ const isMeetingWithinWorkingHours = (
   const startTime = getTimeInMinutes(workingDayStart);
   const endTime = getTimeInMinutes(workingDayEnd);
   const meetingStartTime = getTimeInMinutes(meetingStart);
-
   const meetingEndTime = meetingStartTime + meetingDuration;
 
-  return meetingStartTime >= startTime &&
-    meetingEndTime <= endTime;
+  return meetingStartTime >= startTime && meetingEndTime <= endTime;
 };
+
 window.isMeetingWithinWorkingHours = isMeetingWithinWorkingHours;
