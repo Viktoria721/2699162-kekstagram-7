@@ -8,10 +8,20 @@ const commentCountBlock = bigPicture.querySelector('.social__comment-count');
 const commentsLoader = bigPicture.querySelector('.comments-loader');
 const bigPictureCancel = bigPicture.querySelector('.big-picture__cancel');
 
-const renderComments = (comments) => {
+const COMMENTS_PER_STEP = 5;
+
+let currentComments = [];
+let shownCommentsCount = 0;
+
+const renderComments = () => {
   const commentsFragment = document.createDocumentFragment();
 
-  comments.forEach(({ avatar, name, message }) => {
+  const nextComments = currentComments.slice(
+    shownCommentsCount,
+    shownCommentsCount + COMMENTS_PER_STEP
+  );
+
+  nextComments.forEach(({ avatar, name, message }) => {
     const commentElement = document.createElement('li');
     commentElement.classList.add('social__comment');
 
@@ -32,7 +42,17 @@ const renderComments = (comments) => {
     commentsFragment.append(commentElement);
   });
 
-  socialComments.replaceChildren(commentsFragment);
+  socialComments.append(commentsFragment);
+
+  shownCommentsCount += nextComments.length;
+
+  commentCountBlock.textContent =
+    `${shownCommentsCount} из ${currentComments.length} комментариев`;
+
+  commentsLoader.classList.toggle(
+    'hidden',
+    shownCommentsCount >= currentComments.length
+  );
 };
 
 const closeBigPicture = () => {
@@ -59,13 +79,22 @@ const showBigPicture = (photo) => {
   commentsCount.textContent = photo.comments.length;
   socialCaption.textContent = photo.description;
 
-  renderComments(photo.comments);
+  currentComments = photo.comments;
+  shownCommentsCount = 0;
 
-  commentCountBlock.classList.add('hidden');
-  commentsLoader.classList.add('hidden');
+  socialComments.replaceChildren();
+
+  commentCountBlock.classList.remove('hidden');
+  commentsLoader.classList.remove('hidden');
+
+  renderComments();
 
   document.addEventListener('keydown', onDocumentKeydown);
 };
+
+commentsLoader.addEventListener('click', () => {
+  renderComments();
+});
 
 bigPictureCancel.addEventListener('click', closeBigPicture);
 
