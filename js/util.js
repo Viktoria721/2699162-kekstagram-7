@@ -21,8 +21,19 @@ const createIdGenerator = () => {
   };
 };
 
+// Устранение дребезга
+const debounce = (callback, timeoutDelay = 500) => {
+  let timeoutId;
+
+  return (...rest) => {
+    clearTimeout(timeoutId);
+
+    timeoutId = setTimeout(() => callback(...rest), timeoutDelay);
+  };
+};
 export {
   getRandomInteger,
   getRandomArrayElement,
-  createIdGenerator
+  createIdGenerator,
+  debounce
 };
