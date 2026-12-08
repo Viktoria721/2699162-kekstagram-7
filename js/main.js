@@ -31,7 +31,6 @@ const bigPicture = document.querySelector('.big-picture');
 const bigPictureCancel = document.querySelector('.big-picture__cancel');
 const bigPictureImage = document.querySelector('.big-picture__img img');
 const likesCount = document.querySelector('.likes-count');
-const commentsCount = document.querySelector('.comments-count');
 const socialCaption = document.querySelector('.social__caption');
 const socialComments = document.querySelector('.social__comments');
 const commentCount = document.querySelector('.social__comment-count');
