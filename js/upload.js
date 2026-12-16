@@ -1,38 +1,55 @@
 const fileInput = document.querySelector('.img-upload__input');
-const previewImage = document.querySelector('.img-upload__preview img');
 const uploadForm = document.querySelector('.img-upload__form');
+const previewImage = document.querySelector('.img-upload__preview img');
+const effectPreviews = document.querySelectorAll('.effects__preview');
 
-const DEFAULT_IMAGE = 'img/upload-default-image.jpg';
+const DEFAULT_IMAGE = previewImage.getAttribute('src');
 
-let previewUrl = null;
+let currentObjectUrl = null;
 
+// Обновляет основное изображение и миниатюры эффектов
+const updatePreview = (imageUrl) => {
+  previewImage.src = imageUrl;
+
+  effectPreviews.forEach((effectPreview) => {
+    effectPreview.style.backgroundImage = `url("${imageUrl}")`;
+  });
+};
+
+// Освобождает временный адрес изображения
+const revokeObjectUrl = () => {
+  if (currentObjectUrl) {
+    URL.revokeObjectURL(currentObjectUrl);
+    currentObjectUrl = null;
+  }
+};
+
+// Показывает выбранную фотографию
 const onFileInputChange = () => {
   const file = fileInput.files[0];
 
-  if (!file) {
+  if (!file || !file.type.startsWith('image/')) {
     return;
   }
 
-  if (previewUrl) {
-    URL.revokeObjectURL(previewUrl);
-  }
+  revokeObjectUrl();
 
-  previewUrl = URL.createObjectURL(file);
-  previewImage.src = previewUrl;
+  currentObjectUrl = URL.createObjectURL(file);
+
+  updatePreview(currentObjectUrl);
 };
 
-const resetUpload = () => {
-  if (previewUrl) {
-    URL.revokeObjectURL(previewUrl);
-    previewUrl = null;
-  }
-
-  previewImage.src = DEFAULT_IMAGE;
+// Возвращает изображение к исходному состоянию
+const resetPreview = () => {
+  revokeObjectUrl();
+  updatePreview(DEFAULT_IMAGE);
 };
 
+// Инициализирует загрузку фотографии
 const initUpload = () => {
   fileInput.addEventListener('change', onFileInputChange);
-  uploadForm.addEventListener('reset', resetUpload);
+
+  uploadForm.addEventListener('reset', resetPreview);
 };
 
 export { initUpload };

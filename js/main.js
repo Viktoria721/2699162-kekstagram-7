@@ -272,6 +272,23 @@ uploadForm.addEventListener('submit', (evt) => {
   fetch(SEND_DATA_URL, {
     method: 'POST',
     body: new FormData(uploadForm)
+import { initFilters } from './filters.js';
+import { getData } from './api.js';
+import { renderPictures } from './render.js';
+import { initForm } from './form.js';
+import { initScale } from './scale.js';
+import { initEffects } from './effects.js';
+import { initUpload } from './upload.js';
+
+initForm();
+initScale();
+initEffects();
+initUpload();
+
+getData()
+  .then((photos) => {
+    renderPictures(photos);
+    initFilters(photos);
   })
     .then((response) => {
       if (!response.ok) {
