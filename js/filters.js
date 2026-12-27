@@ -7,49 +7,58 @@ const RERENDER_DELAY = 500;
 const filtersContainer = document.querySelector('.img-filters');
 const filterButtons = filtersContainer.querySelectorAll('.img-filters__button');
 
-// Перемешивает фотографии и возвращает 10 случайных без повторений
+// Перемешивание фотографий
 const getRandomPhotos = (photos) => {
   const shuffledPhotos = photos.slice();
 
-  for (let i = shuffledPhotos.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+  for (let index = shuffledPhotos.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
 
-    [shuffledPhotos[i], shuffledPhotos[j]] =
-      [shuffledPhotos[j], shuffledPhotos[i]];
+    [shuffledPhotos[index], shuffledPhotos[randomIndex]] =
+      [shuffledPhotos[randomIndex], shuffledPhotos[index]];
   }
 
   return shuffledPhotos.slice(0, RANDOM_PHOTOS_COUNT);
 };
 
-// Сортирует фотографии по количеству комментариев
+// Сортировка по количеству комментариев
 const getDiscussedPhotos = (photos) =>
   photos.slice().sort((firstPhoto, secondPhoto) =>
     secondPhoto.comments.length - firstPhoto.comments.length
   );
 
-// Перерисовывает фотографии с задержкой 500 мс
+// Задержка перерисовки
 const debouncedRender = debounce(renderPictures, RERENDER_DELAY);
 
-// Подключает обработчики фильтров
+// Обработчик переключения фильтров
+const onFilterClick = (evt, photos) => {
+  const clickedButton = evt.target.closest('.img-filters__button');
+
+  if (!clickedButton) {
+    return;
+  }
+
+  filterButtons.forEach((button) => {
+    button.classList.remove('img-filters__button--active');
+  });
+
+  clickedButton.classList.add('img-filters__button--active');
+
+  if (clickedButton.id === 'filter-random') {
+    debouncedRender(getRandomPhotos(photos));
+  } else if (clickedButton.id === 'filter-discussed') {
+    debouncedRender(getDiscussedPhotos(photos));
+  } else {
+    debouncedRender(photos);
+  }
+};
+
+// Инициализация фильтров
 const initFilters = (photos) => {
   filtersContainer.classList.remove('img-filters--inactive');
 
-  filterButtons.forEach((button) => {
-    button.addEventListener('click', () => {
-      filterButtons.forEach((filterButton) => {
-        filterButton.classList.remove('img-filters__button--active');
-      });
-
-      button.classList.add('img-filters__button--active');
-
-      if (button.id === 'filter-random') {
-        debouncedRender(getRandomPhotos(photos));
-      } else if (button.id === 'filter-discussed') {
-        debouncedRender(getDiscussedPhotos(photos));
-      } else {
-        debouncedRender(photos);
-      }
-    });
+  filtersContainer.addEventListener('click', (evt) => {
+    onFilterClick(evt, photos);
   });
 };
 
