@@ -23,7 +23,9 @@ const getRandomPhotos = (photos) => {
 
 // Сортирует фотографии по количеству комментариев
 const getDiscussedPhotos = (photos) =>
-  photos.slice().sort((a, b) => b.comments.length - a.comments.length);
+  photos.slice().sort((firstPhoto, secondPhoto) =>
+    secondPhoto.comments.length - firstPhoto.comments.length
+  );
 
 // Перерисовывает фотографии с задержкой 500 мс
 const debouncedRender = debounce(renderPictures, RERENDER_DELAY);
