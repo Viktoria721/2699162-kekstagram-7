@@ -63,15 +63,10 @@ const renderComments = () => {
   );
 };
 
-// Закрытие полноэкранного просмотра
-const closeBigPicture = () => {
-  bigPictureElement.classList.add('hidden');
-  document.body.classList.remove('modal-open');
-
-  document.removeEventListener('keydown', onDocumentKeydown);
-  commentsLoaderElement.removeEventListener('click', onCommentsLoaderClick);
-  bigPictureCancelElement.removeEventListener('click', closeBigPicture);
-};
+// Обработчик загрузки следующей порции комментариев
+function onCommentsLoaderClick() {
+  renderComments();
+}
 
 // Обработчик Escape
 function onDocumentKeydown(evt) {
@@ -80,9 +75,14 @@ function onDocumentKeydown(evt) {
   }
 }
 
-// Загрузка следующей порции комментариев
-const onCommentsLoaderClick = () => {
-  renderComments();
+// Закрытие полноэкранного просмотра
+const closeBigPicture = () => {
+  bigPictureElement.classList.add('hidden');
+  document.body.classList.remove('modal-open');
+
+  document.removeEventListener('keydown', onDocumentKeydown);
+  commentsLoaderElement.removeEventListener('click', onCommentsLoaderClick);
+  bigPictureCancelElement.removeEventListener('click', closeBigPicture);
 };
 
 // Открытие полноэкранного просмотра
