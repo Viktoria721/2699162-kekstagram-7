@@ -1,10 +1,3 @@
-const uploadForm = document.querySelector('.img-upload__form');
-const previewImage = document.querySelector('.img-upload__preview img');
-const effectsList = document.querySelector('.effects__list');
-const effectLevel = document.querySelector('.img-upload__effect-level');
-const effectLevelValue = document.querySelector('.effect-level__value');
-const sliderElement = document.querySelector('.effect-level__slider');
-
 const EFFECTS = {
   none: {
     filter: '',
@@ -56,85 +49,100 @@ const EFFECTS = {
   }
 };
 
-let currentEffect = 'none';
+const DEFAULT_EFFECT = 'none';
+const DEFAULT_EFFECT_LEVEL = 100;
+
+const uploadFormElement = document.querySelector('.img-upload__form');
+const previewImageElement = document.querySelector('.img-upload__preview img');
+const effectsListElement = document.querySelector('.effects__list');
+const effectLevelElement = document.querySelector('.img-upload__effect-level');
+const effectLevelValueElement = document.querySelector('.effect-level__value');
+const sliderElement = document.querySelector('.effect-level__slider');
+
+let currentEffect = DEFAULT_EFFECT;
 
 const updateEffect = (value) => {
   const effect = EFFECTS[currentEffect];
 
-  if (currentEffect === 'none') {
-    previewImage.style.filter = '';
-    effectLevelValue.value = '100';
+  if (currentEffect === DEFAULT_EFFECT) {
+    previewImageElement.style.filter = '';
+    effectLevelValueElement.value = String(DEFAULT_EFFECT_LEVEL);
     return;
   }
 
-  previewImage.style.filter =
+  previewImageElement.style.filter =
     `${effect.filter}(${value}${effect.unit})`;
 
-  effectLevelValue.value = value;
+  effectLevelValueElement.value = value;
 };
 
 const updateSlider = () => {
   const effect = EFFECTS[currentEffect];
 
-  if (currentEffect === 'none') {
-    effectLevel.classList.add('hidden');
+  if (currentEffect === DEFAULT_EFFECT) {
+    effectLevelElement.classList.add('hidden');
+    previewImageElement.style.filter = '';
+    effectLevelValueElement.value = String(DEFAULT_EFFECT_LEVEL);
     return;
   }
 
-  effectLevel.classList.remove('hidden');
+  effectLevelElement.classList.remove('hidden');
 
   sliderElement.noUiSlider.updateOptions({
     range: {
       min: effect.min,
       max: effect.max
     },
-    step: effect.step,
+    step: effect.step
   });
 
   sliderElement.noUiSlider.set(effect.start);
 };
 
 const onEffectChange = (evt) => {
-  if (evt.target.matches('.effects__radio')) {
-    currentEffect = evt.target.value;
-    updateSlider();
+  if (!evt.target.matches('.effects__radio')) {
+    return;
   }
+
+  currentEffect = evt.target.value;
+  updateSlider();
+};
+
+const onSliderUpdate = (values, handle) => {
+  updateEffect(Number(values[handle]));
 };
 
 const resetEffects = () => {
-  currentEffect = 'none';
+  currentEffect = DEFAULT_EFFECT;
 
-  const noneEffect = document.querySelector('#effect-none');
-  noneEffect.checked = true;
+  const defaultEffectElement = document.querySelector('#effect-none');
+  defaultEffectElement.checked = true;
 
-  previewImage.style.filter = '';
-  effectLevelValue.value = '100';
+  previewImageElement.style.filter = '';
+  effectLevelValueElement.value = String(DEFAULT_EFFECT_LEVEL);
 
-  effectLevel.classList.add('hidden');
+  effectLevelElement.classList.add('hidden');
 
-  sliderElement.noUiSlider.set(0);
+  sliderElement.noUiSlider.set(EFFECTS[DEFAULT_EFFECT].start);
 };
 
 const initEffects = () => {
   noUiSlider.create(sliderElement, {
     range: {
-      min: 0,
-      max: 1
+      min: EFFECTS.chrome.min,
+      max: EFFECTS.chrome.max
     },
-    start: 1,
-    step: 0.1,
+    start: EFFECTS.chrome.start,
+    step: EFFECTS.chrome.step,
     connect: 'lower'
   });
 
-  sliderElement.noUiSlider.on('update', (values, handle) => {
-    updateEffect(Number(values[handle]));
-  });
+  sliderElement.noUiSlider.on('update', onSliderUpdate);
 
-  effectsList.addEventListener('change', onEffectChange);
+  effectsListElement.addEventListener('change', onEffectChange);
+  uploadFormElement.addEventListener('reset', resetEffects);
 
-  uploadForm.addEventListener('reset', resetEffects);
-
-  effectLevel.classList.add('hidden');
+  effectLevelElement.classList.add('hidden');
 };
 
 export { initEffects };
