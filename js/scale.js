@@ -1,18 +1,18 @@
-const uploadForm = document.querySelector('.img-upload__form');
-const previewImage = document.querySelector('.img-upload__preview img');
-const scaleValue = document.querySelector('.scale__control--value');
-const smallerButton = document.querySelector('.scale__control--smaller');
-const biggerButton = document.querySelector('.scale__control--bigger');
-
 const MIN_SCALE = 25;
 const MAX_SCALE = 100;
 const SCALE_STEP = 25;
 
+const uploadFormElement = document.querySelector('.img-upload__form');
+const previewImageElement = document.querySelector('.img-upload__preview img');
+const scaleValueElement = document.querySelector('.scale__control--value');
+const smallerButtonElement = document.querySelector('.scale__control--smaller');
+const biggerButtonElement = document.querySelector('.scale__control--bigger');
+
 let currentScale = MAX_SCALE;
 
 const updateScale = () => {
-  scaleValue.value = `${currentScale}%`;
-  previewImage.style.transform = `scale(${currentScale / 100})`;
+  scaleValueElement.value = `${currentScale}%`;
+  previewImageElement.style.transform = `scale(${currentScale / 100})`;
 };
 
 const onSmallerButtonClick = () => {
@@ -35,11 +35,9 @@ const resetScale = () => {
 };
 
 const initScale = () => {
-  smallerButton.addEventListener('click', onSmallerButtonClick);
-  biggerButton.addEventListener('click', onBiggerButtonClick);
-
-  uploadForm.addEventListener('reset', resetScale);
-
+  smallerButtonElement.addEventListener('click', onSmallerButtonClick);
+  biggerButtonElement.addEventListener('click', onBiggerButtonClick);
+  uploadFormElement.addEventListener('reset', resetScale);
   resetScale();
 };
 
