@@ -69,6 +69,7 @@ const getHashtagErrorMessage = (value) => {
 const isCommentValid = (value) =>
   value.length <= MAX_COMMENT_LENGTH;
 
+// Закрытие сообщения об успехе или ошибке
 const showMessage = (templateId) => {
   const templateElement = document.querySelector(`#${templateId}`);
   const messageElement = templateElement.content.firstElementChild.cloneNode(true);
@@ -89,11 +90,11 @@ const showMessage = (templateId) => {
     }
   }
 
-  const onMessageClick = (evt) => {
+  function onMessageClick(evt) {
     if (evt.target === messageElement) {
       closeMessage();
     }
-  };
+  }
 
   messageButtonElement.addEventListener('click', closeMessage);
   messageElement.addEventListener('click', onMessageClick);
@@ -102,6 +103,7 @@ const showMessage = (templateId) => {
   document.body.append(messageElement);
 };
 
+// Закрытие формы загрузки
 const closeUploadForm = () => {
   uploadOverlayElement.classList.add('hidden');
   document.body.classList.remove('modal-open');
@@ -114,6 +116,7 @@ const closeUploadForm = () => {
   document.removeEventListener('keydown', onDocumentKeydown);
 };
 
+// Обработчик клавиши Escape
 function onDocumentKeydown(evt) {
   if (!isEscapeKey(evt)) {
     return;
@@ -133,6 +136,7 @@ function onDocumentKeydown(evt) {
   closeUploadForm();
 }
 
+// Открытие формы загрузки
 const openUploadForm = () => {
   uploadOverlayElement.classList.remove('hidden');
   document.body.classList.add('modal-open');
@@ -140,20 +144,24 @@ const openUploadForm = () => {
   document.addEventListener('keydown', onDocumentKeydown);
 };
 
+// Обработчик выбора файла
 const onFileInputChange = () => {
   if (fileInputElement.files.length > 0) {
     openUploadForm();
   }
 };
 
+// Обработчик закрытия формы
 const onCancelButtonClick = () => {
   closeUploadForm();
 };
 
+// Общий обработчик клавиатуры для полей ввода
 const onTextInputKeydown = (evt) => {
   evt.stopPropagation();
 };
 
+// Отправка формы
 const onFormSubmit = (evt) => {
   evt.preventDefault();
 
@@ -176,6 +184,7 @@ const onFormSubmit = (evt) => {
     });
 };
 
+// Настройка валидации
 const initValidation = () => {
   pristine.addValidator(
     hashtagsInputElement,
@@ -190,6 +199,7 @@ const initValidation = () => {
   );
 };
 
+// Инициализация формы
 const initForm = () => {
   initValidation();
 
