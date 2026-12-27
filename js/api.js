@@ -1,7 +1,7 @@
 const GET_DATA_URL = 'https://29.javascript.htmlacademy.pro/kekstagram/data';
 const SEND_DATA_URL = 'https://29.javascript.htmlacademy.pro/kekstagram';
 
-// Получение фотографий с сервера
+// Получение фотографий
 const getData = () =>
   fetch(GET_DATA_URL)
     .then((response) => {
@@ -12,11 +12,11 @@ const getData = () =>
       return response.json();
     });
 
-// Отправка формы на сервер
+// Отправка формы
 const sendData = (formData) =>
   fetch(SEND_DATA_URL, {
     method: 'POST',
-    body: formData
+    body: formData,
   })
     .then((response) => {
       if (!response.ok) {
