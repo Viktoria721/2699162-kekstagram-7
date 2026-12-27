@@ -1,3 +1,6 @@
+// Проверка нажатия клавиши Escape
+const isEscapeKey = (evt) => evt.key === 'Escape';
+
 // Устранение дребезга
 const debounce = (callback, timeoutDelay = 500) => {
   let timeoutId;
@@ -9,4 +12,4 @@ const debounce = (callback, timeoutDelay = 500) => {
   };
 };
 
-export { debounce };
+export { isEscapeKey, debounce };
