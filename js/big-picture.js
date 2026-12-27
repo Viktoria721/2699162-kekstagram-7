@@ -1,18 +1,43 @@
-const bigPicture = document.querySelector('.big-picture');
-const bigPictureImage = bigPicture.querySelector('.big-picture__img img');
-const likesCount = bigPicture.querySelector('.likes-count');
-const commentsCount = bigPicture.querySelector('.comments-count');
-const socialComments = bigPicture.querySelector('.social__comments');
-const socialCaption = bigPicture.querySelector('.social__caption');
-const commentCountBlock = bigPicture.querySelector('.social__comment-count');
-const commentsLoader = bigPicture.querySelector('.comments-loader');
-const bigPictureCancel = bigPicture.querySelector('.big-picture__cancel');
+import { isEscapeKey } from './util.js';
 
 const COMMENTS_PER_STEP = 5;
+
+const bigPictureElement = document.querySelector('.big-picture');
+const bigPictureImageElement = bigPictureElement.querySelector('.big-picture__img img');
+const likesCountElement = bigPictureElement.querySelector('.likes-count');
+const commentsCountElement = bigPictureElement.querySelector('.comments-count');
+const socialCommentsElement = bigPictureElement.querySelector('.social__comments');
+const socialCaptionElement = bigPictureElement.querySelector('.social__caption');
+const commentCountElement = bigPictureElement.querySelector('.social__comment-count');
+const commentsLoaderElement = bigPictureElement.querySelector('.comments-loader');
+const bigPictureCancelElement = bigPictureElement.querySelector('.big-picture__cancel');
 
 let currentComments = [];
 let shownCommentsCount = 0;
 
+// Создание одного комментария
+const createComment = ({ avatar, name, message }) => {
+  const commentElement = document.createElement('li');
+  commentElement.classList.add('social__comment');
+
+  const avatarElement = document.createElement('img');
+  avatarElement.classList.add('social__picture');
+  avatarElement.src = avatar;
+  avatarElement.alt = name;
+  avatarElement.width = 35;
+  avatarElement.height = 35;
+
+  const messageElement = document.createElement('p');
+  messageElement.classList.add('social__text');
+  messageElement.textContent = message;
+
+  commentElement.append(avatarElement);
+  commentElement.append(messageElement);
+
+  return commentElement;
+};
+
+// Отрисовка комментариев
 const renderComments = () => {
   const commentsFragment = document.createDocumentFragment();
 
@@ -21,81 +46,70 @@ const renderComments = () => {
     shownCommentsCount + COMMENTS_PER_STEP
   );
 
-  nextComments.forEach(({ avatar, name, message }) => {
-    const commentElement = document.createElement('li');
-    commentElement.classList.add('social__comment');
-
-    const avatarElement = document.createElement('img');
-    avatarElement.classList.add('social__picture');
-    avatarElement.src = avatar;
-    avatarElement.alt = name;
-    avatarElement.width = 35;
-    avatarElement.height = 35;
-
-    const messageElement = document.createElement('p');
-    messageElement.classList.add('social__text');
-    messageElement.textContent = message;
-
-    commentElement.append(avatarElement);
-    commentElement.append(messageElement);
-
-    commentsFragment.append(commentElement);
+  nextComments.forEach((comment) => {
+    commentsFragment.append(createComment(comment));
   });
 
-  socialComments.append(commentsFragment);
+  socialCommentsElement.append(commentsFragment);
 
   shownCommentsCount += nextComments.length;
 
-  commentCountBlock.textContent =
+  commentCountElement.textContent =
     `${shownCommentsCount} из ${currentComments.length} комментариев`;
 
-  commentsLoader.classList.toggle(
+  commentsLoaderElement.classList.toggle(
     'hidden',
     shownCommentsCount >= currentComments.length
   );
 };
 
+// Закрытие полноэкранного просмотра
 const closeBigPicture = () => {
-  bigPicture.classList.add('hidden');
+  bigPictureElement.classList.add('hidden');
   document.body.classList.remove('modal-open');
 
   document.removeEventListener('keydown', onDocumentKeydown);
+  commentsLoaderElement.removeEventListener('click', onCommentsLoaderClick);
+  bigPictureCancelElement.removeEventListener('click', closeBigPicture);
 };
 
+// Обработчик Escape
 function onDocumentKeydown(evt) {
-  if (evt.key === 'Escape') {
+  if (isEscapeKey(evt)) {
     closeBigPicture();
   }
 }
 
+// Загрузка следующей порции комментариев
+const onCommentsLoaderClick = () => {
+  renderComments();
+};
+
+// Открытие полноэкранного просмотра
 const showBigPicture = (photo) => {
-  bigPicture.classList.remove('hidden');
+  bigPictureElement.classList.remove('hidden');
   document.body.classList.add('modal-open');
 
-  bigPictureImage.src = photo.url;
-  bigPictureImage.alt = photo.description;
+  bigPictureImageElement.src = photo.url;
+  bigPictureImageElement.alt = photo.description;
 
-  likesCount.textContent = photo.likes;
-  commentsCount.textContent = photo.comments.length;
-  socialCaption.textContent = photo.description;
+  likesCountElement.textContent = photo.likes;
+  commentsCountElement.textContent = photo.comments.length;
+  socialCaptionElement.textContent = photo.description;
 
   currentComments = photo.comments;
   shownCommentsCount = 0;
 
-  socialComments.replaceChildren();
+  socialCommentsElement.replaceChildren();
 
-  commentCountBlock.classList.remove('hidden');
-  commentsLoader.classList.remove('hidden');
+  commentCountElement.classList.remove('hidden');
+  commentsLoaderElement.classList.remove('hidden');
 
   renderComments();
 
   document.addEventListener('keydown', onDocumentKeydown);
+  commentsLoaderElement.addEventListener('click', onCommentsLoaderClick);
+  bigPictureCancelElement.addEventListener('click', closeBigPicture);
 };
-
-commentsLoader.addEventListener('click', () => {
-  renderComments();
-});
-
-bigPictureCancel.addEventListener('click', closeBigPicture);
 
 export { showBigPicture };
