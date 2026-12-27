@@ -7,41 +7,70 @@
   <link rel="stylesheet" href="css/normalize.css">
   <link rel="stylesheet" href="css/style.css">
 
-  <!-- Стили библиотеки noUiSlider -->
-  <link rel="stylesheet" href="./vendor/nouislider/nouislider.min.css">
+  <!-- Стили noUiSlider -->
+  <link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.css"
+  >
 
   <link rel="shortcut icon" href="favicon.ico" type="image/x-icon">
+
   <title>Кекстаграм</title>
 </head>
 
 <body>
   <main>
 
-    <!-- Фильтрация изображений от других пользователей -->
+    <!-- Фильтрация изображений -->
     <section class="img-filters img-filters--inactive container">
-      <h2 class="img-filters__title visually-hidden">Фильтр фотографий</h2>
+      <h2 class="img-filters__title visually-hidden">
+        Фильтр фотографий
+      </h2>
 
-      <form class="img-filters__form" action="index.html" method="get" autocomplete="off">
-        <button type="button" class="img-filters__button img-filters__button--active" id="filter-default">
+      <form
+        class="img-filters__form"
+        action="index.html"
+        method="get"
+        autocomplete="off"
+      >
+        <button
+          type="button"
+          class="img-filters__button img-filters__button--active"
+          id="filter-default"
+        >
           По умолчанию
         </button>
-        <button type="button" class="img-filters__button" id="filter-random">
+
+        <button
+          type="button"
+          class="img-filters__button"
+          id="filter-random"
+        >
           Случайные
         </button>
-        <button type="button" class="img-filters__button" id="filter-discussed">
+
+        <button
+          type="button"
+          class="img-filters__button"
+          id="filter-discussed"
+        >
           Обсуждаемые
         </button>
       </form>
     </section>
 
-    <!-- Контейнер для изображений от других пользователей -->
+    <!-- Фотографии пользователей -->
     <section class="pictures container">
-      <h2 class="pictures__title visually-hidden">Фотографии других пользователей</h2>
+      <h2 class="pictures__title visually-hidden">
+        Фотографии других пользователей
+      </h2>
 
-      <!-- Поле для загрузки нового изображения на сайт -->
+      <!-- Загрузка фотографии -->
       <section class="img-upload">
         <div class="img-upload__wrapper">
-          <h2 class="img-upload__title visually-hidden">Загрузка фотографии</h2>
+          <h2 class="img-upload__title visually-hidden">
+            Загрузка фотографии
+          </h2>
 
           <form
             class="img-upload__form"
@@ -52,7 +81,7 @@
             autocomplete="off"
           >
 
-            <!-- Изначальное состояние поля для загрузки изображения -->
+            <!-- Выбор изображения -->
             <fieldset class="img-upload__start">
               <input
                 type="file"
@@ -62,17 +91,22 @@
                 accept="image/*"
                 required
               >
-              <label for="upload-file" class="img-upload__label img-upload__control">
+
+              <label
+                for="upload-file"
+                class="img-upload__label img-upload__control"
+              >
                 Загрузить
               </label>
             </fieldset>
 
-            <!-- Форма редактирования изображения -->
+            <!-- Редактирование изображения -->
             <div class="img-upload__overlay hidden">
               <div class="img-upload__wrapper">
+
                 <div class="img-upload__preview-container">
 
-                  <!-- Изменение размера изображения -->
+                  <!-- Масштаб -->
                   <fieldset class="img-upload__scale scale">
                     <button
                       type="button"
@@ -98,7 +132,7 @@
                     </button>
                   </fieldset>
 
-                  <!-- Предварительный просмотр изображения -->
+                  <!-- Предварительный просмотр -->
                   <div class="img-upload__preview">
                     <img
                       src="img/upload-default-image.jpg"
@@ -106,7 +140,7 @@
                     >
                   </div>
 
-                  <!-- Изменение глубины эффекта -->
+                  <!-- Уровень эффекта -->
                   <fieldset class="img-upload__effect-level effect-level">
                     <input
                       class="effect-level__value"
@@ -114,10 +148,11 @@
                       name="effect-level"
                       value="100"
                     >
+
                     <div class="effect-level__slider"></div>
                   </fieldset>
 
-                  <!-- Кнопка закрытия формы редактирования -->
+                  <!-- Закрытие формы -->
                   <button
                     type="reset"
                     class="img-upload__cancel cancel"
@@ -127,7 +162,7 @@
                   </button>
                 </div>
 
-                <!-- Наложение эффекта на изображение -->
+                <!-- Эффекты -->
                 <fieldset class="img-upload__effects effects">
                   <ul class="effects__list">
 
@@ -231,8 +266,9 @@
                   </ul>
                 </fieldset>
 
-                <!-- Добавление хэш-тегов и комментария -->
+                <!-- Хэштеги и комментарий -->
                 <fieldset class="img-upload__text text">
+
                   <div class="img-upload__field-wrapper">
                     <input
                       class="text__hashtags"
@@ -249,9 +285,10 @@
                       placeholder="Ваш комментарий..."
                     ></textarea>
                   </div>
+
                 </fieldset>
 
-                <!-- Кнопка отправки данных на сервер -->
+                <!-- Отправка -->
                 <button
                   type="submit"
                   class="img-upload__submit"
@@ -265,29 +302,27 @@
           </form>
         </div>
       </section>
-
-      <!-- Здесь будут изображения других пользователей -->
-
     </section>
 
-    <!-- Полноэкранный показ изображения -->
+    <!-- Полноэкранный просмотр -->
     <section class="big-picture overlay hidden">
-      <h2 class="big-picture__title visually-hidden">Просмотр фотографии</h2>
+      <h2 class="big-picture__title visually-hidden">
+        Просмотр фотографии
+      </h2>
 
       <div class="big-picture__preview">
 
-        <!-- Просмотр изображения -->
         <div class="big-picture__img">
           <img
             src="img/logo-background-3.jpg"
-            alt="Девушка в купальнике"
+            alt="Фотография"
             width="600"
             height="600"
           >
         </div>
 
-        <!-- Информация об изображении -->
         <div class="big-picture__social social">
+
           <div class="social__header">
             <img
               class="social__picture"
@@ -296,15 +331,16 @@
               width="35"
               height="35"
             >
-            <p class="social__caption">Тестим новую камеру! =)</p>
+
+            <p class="social__caption">Описание фотографии</p>
+
             <p class="social__likes">
-              Нравится <span class="likes-count">356</span>
+              Нравится <span class="likes-count">0</span>
             </p>
           </div>
 
-          <!-- Комментарии к изображению -->
           <div class="social__comment-count">
-            5 из <span class="comments-count">125</span> комментариев
+            0 из <span class="comments-count">0</span> комментариев
           </div>
 
           <ul class="social__comments">
@@ -312,54 +348,53 @@
               <img
                 class="social__picture"
                 src="img/avatar-4.svg"
-                alt="Аватар комментатора фотографии"
+                alt="Автор комментария"
                 width="35"
                 height="35"
               >
-              <p class="social__text">
-                Мега фото! Просто обалдеть. Как вам так удалось?
-              </p>
-            </li>
 
-            <li class="social__comment">
-              <img
-                class="social__picture"
-                src="img/avatar-3.svg"
-                alt="Аватар комментатора фотографии"
-                width="35"
-                height="35"
-              >
-              <p class="social__text">Да это фоташоп!!!!!!!!</p>
+              <p class="social__text"></p>
             </li>
           </ul>
 
-          <!-- Кнопка загрузки новой порции комментариев -->
-          <button type="button" class="social__comments-loader comments-loader">
+          <button
+            type="button"
+            class="social__comments-loader comments-loader"
+          >
             Загрузить еще
           </button>
 
-          <!-- Форма отправки комментария -->
           <div class="social__footer">
             <img
               class="social__picture"
               src="img/avatar-6.svg"
-              alt="Аватар комментатора фотографии"
+              alt="Аватар комментатора"
               width="35"
               height="35"
             >
+
             <input
               type="text"
               class="social__footer-text"
               placeholder="Ваш комментарий..."
             >
-            <button type="button" class="social__footer-btn" name="button">
+
+            <button
+              type="button"
+              class="social__footer-btn"
+              name="button"
+            >
               Отправить
             </button>
           </div>
+
         </div>
 
-        <!-- Кнопка выхода из полноэкранного просмотра -->
-        <button type="reset" class="big-picture__cancel cancel" id="picture-cancel">
+        <button
+          type="reset"
+          class="big-picture__cancel cancel"
+          id="picture-cancel"
+        >
           Закрыть
         </button>
 
@@ -368,15 +403,23 @@
 
   </main>
 
+  <!-- Подвал -->
   <footer class="page-footer container">
     <div class="page-footer__wrapper">
+
       <div class="page-footer__copyright copyright">
         <a
           class="copyright__link copyright__link--image"
           href="https://htmlacademy.ru/intensive/javascript"
         >
-          <img src="img/htmla-logo.svg" width="130" height="45" alt="HTML Academy">
+          <img
+            src="img/htmla-logo.svg"
+            width="130"
+            height="45"
+            alt="HTML Academy"
+          >
         </a>
+
         <p>
           Сделано в
           <a
@@ -397,6 +440,7 @@
             Twitter
           </a>
         </li>
+
         <li>
           <a
             href="https://vk.com/htmlacademy"
@@ -406,10 +450,11 @@
           </a>
         </li>
       </ul>
+
     </div>
   </footer>
 
-  <!-- Шаблон изображения случайного пользователя -->
+  <!-- Шаблон миниатюры -->
   <template id="picture">
     <a href="#" class="picture">
       <img
@@ -417,8 +462,9 @@
         src=""
         width="182"
         height="182"
-        alt="Случайная фотография"
+        alt="Фотография пользователя"
       >
+
       <p class="picture__info">
         <span class="picture__comments"></span>
         <span class="picture__likes"></span>
@@ -426,11 +472,12 @@
     </a>
   </template>
 
-  <!-- Сообщение с ошибкой загрузки изображения -->
+  <!-- Ошибка загрузки -->
   <template id="error">
     <section class="error">
       <div class="error__inner">
         <h2 class="error__title">Ошибка загрузки файла</h2>
+
         <button type="button" class="error__button">
           Загрузить другой файл
         </button>
@@ -438,33 +485,33 @@
     </section>
   </template>
 
-  <!-- Сообщение об успешной загрузке изображения -->
+  <!-- Успешная загрузка -->
   <template id="success">
     <section class="success">
       <div class="success__inner">
-        <h2 class="success__title">Изображение успешно загружено</h2>
-        <button type="button" class="success__button">Круто!</button>
+        <h2 class="success__title">
+          Изображение успешно загружено
+        </h2>
+
+        <button type="button" class="success__button">
+          Круто!
+        </button>
       </div>
     </section>
   </template>
 
-  <!-- Экран загрузки изображения -->
+  <!-- Сообщение загрузки -->
   <template id="messages">
     <div class="img-upload__message img-upload__message--loading">
       Загружаем...
     </div>
   </template>
 
-  <!-- Библиотека noUiSlider -->
-  <script src="./vendor/nouislider/nouislider.min.js"></script>
-
-  <!-- Библиотека Pristine -->
+  <!-- Библиотеки -->
+  <script src="https://cdn.jsdelivr.net/npm/nouislider@15.8.1/dist/nouislider.min.js"></script>
   <script src="./vendor/pristine/pristine.min.js"></script>
 
-  <!-- Дополнительные функции проекта -->
-  <script src="./js/functions.js"></script>
-
-  <!-- Главный модуль проекта -->
+  <!-- Главный модуль -->
   <script type="module" src="./js/main.js"></script>
 
 </body>
